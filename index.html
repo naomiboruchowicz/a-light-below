@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anglerfish abyss</title>
+<title>A Light Below</title>
+<meta name="description" content="You are an anglerfish. A giant squid took your home and your friends. Go and get them back.">
 <meta name="claude:search" content="A 3D deep-sea game: a giant squid takes your whale-skeleton home and scatters your three anglerfish friends. Free each one on the way down, then win your home back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +172,14 @@ body.cine #lb i{transform:scaleY(1)}
 #obj.hot{color:var(--lure);font:700 clamp(30px,3.6vw,46px)/1.05 var(--f-mega);white-space:normal;text-align:center;width:max-content;max-width:min(90vw,720px)}body[data-input=touch] #obj.hot{left:50%;transform:translateX(-50%)}#bossH{font-size:var(--t3)!important;font-weight:700}#objA{color:var(--lure);font-weight:800}
 #coach:not(.hide)~#toast{}#hud:has(#coach:not(.hide)) #obj,body.fight #obj,body.won #hud{visibility:hidden}
 .act.call .disc{animation:throb .5s ease-in-out infinite alternate}
+#ttl{font-size:clamp(52px,min(17vw,21vh),168px);line-height:.88}
+.act{transition:opacity .25s}.act .disc{scale:1;transition:transform .12s,box-shadow .2s,scale .25s cubic-bezier(.3,1.5,.5,1)}
+.act.call{z-index:1}.act.call .disc{scale:1.32;--rc:var(--lure)}.act.call:not(.on) .disc{box-shadow:inset 0 1px 0 rgba(200,255,240,.4),inset 0 -8px 16px rgba(0,0,0,.35),0 0 34px 4px rgba(159,255,224,.6)}.act.call .disc::before{opacity:1}.act.call:not(.on) svg{color:var(--lure)}.act.call .cap{color:var(--lure);margin-top:10px}
+.act.big.call .disc{scale:1.14}#acts:has(.call) .act:not(.call){opacity:.5}#acts:has(.call) .act.big:not(.call) .disc{scale:.8}
+body.rm .act,body.rm .act .disc{transition:none}
+body[data-input=touch]:has(#coach:not(.hide)):has(#hud:not(.hide)) #say{top:40vh!important}
+@media(max-height:520px){body[data-input=touch] #obj.hot{top:var(--top)}body[data-input=touch]:has(#hud:not(.hide)) #say{top:calc(var(--top) + 52px)}}
+#trNow div{transition:opacity .2s}@media(orientation:portrait){body[data-input=touch]:has(#obj.hot) #trNow div{opacity:0}}
 body[data-input=touch] #obj{left:var(--edge);top:calc(var(--top) + 152px);transform:none}
 @media(max-width:900px){body:not([data-input=touch]) #obj{top:calc(var(--top) + 92px)}}
 
@@ -191,7 +200,7 @@ body[data-input=touch] #obj{left:var(--edge);top:calc(var(--top) + 152px);transf
 #say{position:absolute;left:50%;bottom:19vh;transform:translate(-50%,10px);margin:0;width:min(900px,calc(100vw - 40px));text-align:center;font:700 clamp(36px,5vw,68px)/1.05 var(--f-mega);text-wrap:balance;text-shadow:0 2px 24px rgba(0,8,12,.95),0 0 4px rgba(0,8,12,.9);opacity:0;transition:opacity .6s,transform .6s}
 #say.on{opacity:1;transform:translate(-50%,0)}body[data-input=touch]:has(#hud:not(.hide)) #say{bottom:auto;top:27vh}@media (orientation:portrait){body[data-input=touch]:has(#hud:not(.hide)) #say{left:calc(50% - 56px);width:calc(100vw - 140px);font-size:32px}}body[data-input=mouse]:has(#hud:not(.hide)) #say{bottom:max(19vh,150px)}
 body.cine #acts,body.cine .vit,body.cine #track,body.cine #stick{opacity:0}#acts,.vit{transition:opacity .4s}body.fight #acts,body.fight .vit{opacity:1!important}
-body[data-input=touch].fight #stick{opacity:.6}
+body[data-input=touch].fight #stick{opacity:.24}body[data-input=touch].fight #stick.on{opacity:.8}
 #frO{list-style:none;display:flex;gap:var(--s5);margin:0 0 var(--s6);padding:0}
 #frO li{width:clamp(76px,8vw,104px)}
 #frO li{opacity:0;transform:scale(.3)}#frO li.in{opacity:1;transform:none;transition:opacity .2s,transform .5s var(--ease-pop)}
@@ -221,15 +230,15 @@ body.rm #frO li,body.rm #say{transition:none;transform:none}body.rm #say{transfo
 @keyframes preyIn{0%{transform:translateX(0);opacity:0}25%{opacity:1}100%{transform:translateX(-24px);opacity:0}}
 
 /* ---------- touch ---------- */
-#stick{position:absolute;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:radial-gradient(circle,rgba(3,16,20,.35) 60%,rgba(3,16,20,.6));box-shadow:inset 0 0 0 2px rgba(159,255,224,.4),0 0 24px rgba(0,0,0,.35);opacity:.6;transition:opacity .2s}
+#stick{position:absolute;left:0;top:0;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:radial-gradient(circle,rgba(3,16,20,.35) 60%,rgba(3,16,20,.6));box-shadow:inset 0 0 0 2px rgba(159,255,224,.4),0 0 24px rgba(0,0,0,.35);opacity:.24;transition:opacity .4s}body:has(#coach:not(.hide)) #stick:not(.on){opacity:.75}
 #stick::before{content:'';position:absolute;inset:9px;border-radius:50%;background:conic-gradient(from -8deg,var(--lure) 16deg,transparent 0 90deg,var(--lure) 0 106deg,transparent 0 180deg,var(--lure) 0 196deg,transparent 0 270deg,var(--lure) 0 286deg,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));opacity:.7}
-#stick.on{opacity:1;transition:none}
-#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#d8fff4,#6fd8b8 45%,#1c5a4d);box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}
-body[data-input=touch] #acts{left:auto;right:var(--edgeR);bottom:calc(var(--bot) + 4px);transform:none;width:196px;height:196px;display:block}
+#stick.on{opacity:.8;transition:none}
+#stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#d8fff4,#6fd8b8 45%,#1c5a4d);box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+body[data-input=touch] #acts{left:auto;right:var(--edgeR);bottom:calc(var(--bot) + 4px);transform:none;width:168px;height:176px;display:block}
 body[data-input=touch] .act{position:absolute}
 body[data-input=touch] .act .cap kbd{display:none}
-body[data-input=touch] #act-flare{right:0;bottom:0}body[data-input=touch] .act.big .disc{--d:96px}
-body[data-input=touch] #act-dark{right:120px;bottom:0}body[data-input=touch] #act-dash{right:16px;bottom:128px}
+body[data-input=touch] #act-flare{right:0;bottom:0}body[data-input=touch] .act.big .disc{--d:78px}body[data-input=touch] .act .disc{--d:54px}
+body[data-input=touch] #act-dark{right:98px;bottom:0}body[data-input=touch] #act-dash{right:7px;bottom:124px}
 body[data-input=touch] .vit{bottom:auto;top:calc(var(--top) + 76px);gap:var(--s2)}
 body[data-input=touch] .hp b{width:14px;height:23px}
 body[data-input=touch] #toast{bottom:calc(var(--bot) + 224px)}
@@ -263,8 +272,8 @@ body.rm .act.mash .disc,body.rm .act.call .disc,body.rm #strug strong,body.rm .h
 <section id="sTitle" class="screen hide" aria-label="Start">
   
   <div class="panel">
-    <h1 class="mega lit" id="ttl">Anglerfish</h1>
-    <p class="lede" id="ledeT">A giant squid took your home and your friends. Go and get them back.</p>
+    <h1 class="mega lit" id="ttl">A Light<br> Below</h1>
+    <p class="lede" id="ledeT">You’re an anglerfish. A giant squid took your home and your friends. Go and get them back.</p>
     <div class="row"><button class="go" id="bStart" type="button">Dive</button><button id="bTale" class="hide" type="button">Watch the story</button><button id="bBook" type="button">Logbook</button><span class="best" id="bestT"></span></div>
   </div>
 </section>
@@ -1052,8 +1061,8 @@ function coachNext(step){if(G.coach!==step||G.state!=='play')return;G.coach++;to
 $('coachSkip').onclick=coachDone;$('bSkip').onclick=()=>cutEnd(true);addEventListener('keydown',e=>{if(e.key==='Enter'&&ST.ph==='take'&&G.state==='play'){e.preventDefault();cutEnd(true)}});
 
 /* touch: floating thumbstick that appears under the thumb */
-const stick={id:null,ox:0,oy:0,vx:0,vy:0,R:58};const stEl=$('stick'),stKnob=stEl.firstElementChild;
-function stickRest(){const x=Math.max(96,W*.15),y=H-Math.max(112,H*.17);stEl.style.transform=`translate(${x}px,${y}px)`;stKnob.style.transform='';stEl.classList.remove('on')}
+const stick={id:null,ox:0,oy:0,vx:0,vy:0,R:48};const stEl=$('stick'),stKnob=stEl.firstElementChild;
+function stickRest(){const x=Math.max(96,W*.15),y=H-Math.max(96,H*.13);stEl.style.transform=`translate(${x}px,${y}px)`;stKnob.style.transform='';stEl.classList.remove('on')}
 function stickEnd(){stick.id=null;stick.vx=stick.vy=0;stickRest()}
 function stickStart(e){stick.id=e.pointerId;stick.ox=e.clientX;stick.oy=e.clientY;stick.vx=stick.vy=0;stEl.style.transform=`translate(${stick.ox}px,${stick.oy}px)`;stKnob.style.transform='';stEl.classList.add('on')}
 function stickMove(e){let dx=e.clientX-stick.ox,dy=e.clientY-stick.oy;const m=Math.hypot(dx,dy),R=stick.R;
@@ -1124,6 +1133,7 @@ function syncRM(){document.body.classList.toggle('rm',RM);$('bRM').setAttribute(
 $('bRM').onclick=()=>{RM=!RM;save.rm=RM;persist();syncRM()};
 addEventListener('blur',()=>{btnDash=false;for(const k in keys)keys[k]=false;pause(true)});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setMode('touch')},true);
 addEventListener('pointermove',e=>{if(e.pointerId===stick.id){stickMove(e);return}if(e.pointerType==='mouse'&&stick.id===null&&inMode!=='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>4)setMode('mouse');ptr.x=e.clientX;ptr.y=e.clientY});
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){setMode('touch');if(stick.id===null&&G.state==='play')stickStart(e);return}
   setMode('mouse');ptr.x=e.clientX;ptr.y=e.clientY;if(e.button===2){ptr.rdown=true;return}doFlare()});
@@ -1306,7 +1316,7 @@ function updateJellies(dt,t){
     if(!j.hold&&(Math.abs(g.position.x-F.pos.x)>36||Math.abs(g.position.y-F.pos.y)>28)){killJelly(j);continue}
     if(lightAt(g.position)>.7)sighted(j.kind);
   }
-  if(jellies.length<5)spawnJelly(false);
+  if(jellies.length<5&&SQ.phase!=='hide'&&SQ.phase!=='run')spawnJelly(false);
   if(alarmJ){alarmLight.position.copy(alarmJ.g.position);alarmLight.intensity=Math.min(1,alarmJ.alarm)*(8+4*Math.sin(t*20))}else alarmLight.intensity=0;
 }
 let beatT=0,danger=0;
@@ -1351,7 +1361,7 @@ function hurt(src){if(F.inv>0||F.dead||G.won||G.state!=='play')return false;G.hp
   if(G.hp<=0){F.dead=.001;endDive('viper')}return true}
 function hitPlayer(v){hurt(v.root.position)}
 const eyeW=new V3(),beakW=new V3(),_tl=new V3(),_c=new V3(),_q=new THREE.Quaternion(),_zA=new V3(0,0,1);
-function sqInit(phase,side){SQ.on=true;SQ.phase=phase;SQ.t=0;SQ.side=side;SQ.hits=0;SQ.held=false;SQ.eaten=false;SQ.str=0;SQ.flinch=0;SQ.pale=0;SQ.chrom=0;SQ.lid=0;SQ.knock.set(0,0,0);SQ.face=SQ.faceV=side;SQ.g.visible=true;for(const tn of SQ.tens){tn.st='rest';tn.s=0;tn.tt=0;tn.fr=null;tn.ring.visible=false}}
+function sqInit(phase,side){SQ.on=true;SQ.phase=phase;SQ.t=0;SQ.side=side;SQ.hits=0;SQ.held=false;SQ.eaten=false;SQ.str=0;SQ.flinch=0;SQ.pale=0;SQ.chrom=0;SQ.lid=0;SQ.rot=0;SQ.knock.set(0,0,0);SQ.face=SQ.faceV=side;SQ.g.visible=true;for(const tn of SQ.tens){tn.st='rest';tn.s=0;tn.tt=0;tn.fr=null;tn.ring.visible=false}}
 function squidStart(){if(SQ.on||G.squidDone||G.state!=='play'||ST.ph!=='chase'||!WK.placed||ST.cp<2||F.pos.y-FLOOR_Y>=22)return;G.squidDone=true;ST.ph='fight';ST.cp=3;G.energy=100;G.hp=3;sqInit('omen',Math.random()<.5?-1:1);
   for(const f of friends)if(f.m==='with'&&!WK.on[f.i])f.m='free';
   SQ.p.set(F.pos.x+SQ.side*18,F.pos.y-4,-42);sfx.squid();tensionOn();musicDrop(true);document.body.classList.add('cine')}
@@ -1373,7 +1383,7 @@ function squidRetreat(){SQ.phase='retreat';SQ.t=0;show('boss',false);for(const t
   inkBurst(_c.copy(SQ.g.position).add(_tl.set(-SQ.face*2,0,1.5)));sfx.ink();sfx.win();timeWarp(.2,.45);SQ.pale=1;
   G.hp=3;G.energy=100;F.hurt=0}
 function bossHint(){$('bossH').textContent=SQ.hits?`Eye hit ${SQ.hits} of 3`:'Flare into its eye'}
-function squidFlare(){if(SQ.phase!=='engage')return;
+function squidFlare(){if(SQ.phase==='hide'&&SQ.t>1.5){HU.al=1;return}if(SQ.phase==='run'&&HU.gap<16){HU.gap=Math.min(21,HU.gap+5);SQ.flinch=1;SQ.pale=1;for(const tn of SQ.tens)if(tn.st==='aim'){tn.st='rest';tn.ring.visible=false}pop('It flinched',bodyW);sfx.eyeHit();return}if(SQ.phase!=='engage')return;
   let parried=false;for(const tn of SQ.tens)if((tn.st==='aim'&&tn.tt/tn.dur>.5)||tn.st==='strike'){tn.st='ret';tn.tt=0;tn.ring.visible=false;parried=true}
   if(parried){sfx.parry();pop('Blocked',bodyW);SQ.pale=Math.max(SQ.pale,.6);SQ.next=Math.max(SQ.next,1.4)}
   const d=Math.hypot(eyeW.x-bodyW.x,eyeW.y-bodyW.y);
@@ -1409,12 +1419,14 @@ function updateSquid(dt,t){
   if(!SQ.on){SQ.vis=damp(SQ.vis,0,1.2,dt);SQ.dread=damp(SQ.dread,0,1,dt);SQ.rim.intensity=SQ.vis*(SQ.phase!=='home'?2.6:SQ.p.y-FLOOR_Y<42?.6:5);SQ.threat=0;
         return}
   SQ.t+=dt;const T=SQ.t;
-  if(G.state!=='play'&&!SQ.eaten&&(SQ.phase==='omen'||SQ.phase==='pass'||SQ.phase==='engage'||SQ.phase==='home'||SQ.phase==='glimpse'))squidLeave(false);
+  if(G.state!=='play'&&!SQ.eaten&&(SQ.phase==='omen'||SQ.phase==='pass'||SQ.phase==='engage'||SQ.phase==='home'||SQ.phase==='glimpse'||SQ.phase==='hide'||SQ.phase==='run'))squidLeave(false);
   let open=1,spr=.4+.12*Math.sin(t*.5),dread=.35,jet=1.2;
   const fy=FLOOR_Y+floorH(SQ.p.x,0)+4.5;
   if(SQ.phase==='omen'){SQ.p.x=damp(SQ.p.x,F.pos.x+SQ.side*18,.5,dt);SQ.p.y=damp(SQ.p.y,F.pos.y-4,.5,dt);open=T>.7&&T<2.5?1:0;dread=1;
     if(T>2.8){SQ.phase='pass';SQ.t=0;SQ.ax=F.pos.x;SQ.p.set(F.pos.x+SQ.side*34,F.pos.y-1.5,-15);SQ.face=SQ.faceV=SQ.side;sfx.growl()}}
   else if(SQ.phase==='home'){dread=T<5?1:.3;spr=T>5?.05:.9;jet=T>5?7:2.2;squidHome(T,dt)}
+  else if(SQ.phase==='hide'){dread=.7;jet=1.6;spr=.25+.5*HU.al;huntHide(T,dt)}
+  else if(SQ.phase==='run'){dread=.5;jet=7;spr=HU.gap<13?1.1:.35;huntRun(T,dt)}
   else if(SQ.phase==='glimpse'){dread=.8;jet=2.4;squidGlimpse(T,dt)}
   else if(SQ.phase==='pass'){SQ.p.x=SQ.ax+SQ.side*lerp(34,-30,sstep(0,1,T/7.5)*.6+T/7.5*.4);SQ.p.y=damp(SQ.p.y,Math.max(fy,F.pos.y-1.5+Math.sin(T*.6)*1.2),1,dt);dread=1;jet=2.4;sighted('squid');
     if(T>7.5){SQ.phase='engage';SQ.t=0;SQ.next=2.2;SQ.atk=0;bossHint();show('boss',true);sfx.growl();cam.shake=RM?0:.3;for(const v of vipers){v.state='flee';v.t=0}}}
@@ -1425,6 +1437,7 @@ function updateSquid(dt,t){
         tn.miss.set(rnd(-1,1),rnd(-1,1),0).normalize().multiplyScalar(rnd(2.8,4));SQ.next=rnd(1.2,2.1)-SQ.hits*.2;SQ.chrom=Math.max(SQ.chrom,.7);sfx.click()}}
     if(T>110)squidLeave(false)}
   else if(SQ.phase==='retreat'){const sp=24*Math.exp(-T*.9)+2;SQ.p.x+=SQ.face*sp*dt;SQ.p.z-=sp*.55*dt;SQ.p.y-=sp*.1*dt;jet=6;spr=0;dread=0;if(T>6)squidEnd()}
+  else if(SQ.phase==='leave'&&ST.ph==='chase'){SQ.p.z-=(6+T*14)*dt;SQ.p.x-=SQ.rot?0:SQ.face*9*dt;SQ.p.y+=SQ.rot?9*dt:0;dread=0;jet=6;spr=0;if(T>2.2)squidEnd()}
   else if(SQ.phase==='leave'){SQ.p.z-=6*dt;SQ.p.y-=1.2*dt;dread=0;if(T>6)squidEnd()}
   else if(SQ.phase==='devour'){SQ.p.z-=2.2*dt;SQ.p.y-=.5*dt;spr=-.3;dread=0;if(T>9)squidEnd()}
   if(!SQ.on)return;
@@ -1446,13 +1459,13 @@ function updateSquid(dt,t){
   const lo=.08+1.12*SQ.lid;SQ.lidT.rotation.x=-lo;SQ.lidB.rotation.x=lo;
   SQ.ball.getWorldPosition(eyeW);const lit=Math.min(1,lightAt(eyeW)*1.5);
   SQ.pupil=damp(SQ.pupil,SQ.flinch>.15?.3:lerp(1.2,.45,lit),4,dt);SQ.uPup.value=SQ.pupil;
-  _tl.copy(bodyW);SQ.sock.worldToLocal(_tl);_tl.normalize();if(_tl.z<.5){_tl.z=.5;_tl.normalize()}_q.setFromUnitVectors(_zA,_tl);SQ.ball.quaternion.slerp(_q,1-Math.exp(-dt*4));
-  const dz=camera.position.z-eyeW.z,shine=SQ.lid*(.35+lit*1.6)*(SQ.phase==='omen'?Math.min(20,Math.exp(.0009*dz*dz))*.5:1);
+  _tl.copy(bodyW);if(SQ.phase==='hide'){const w=1-HU.al;_tl.x+=Math.sin(T*1.7)*11*w;_tl.y+=Math.sin(T*1.1+1)*6*w}SQ.sock.worldToLocal(_tl);_tl.normalize();if(_tl.z<.5){_tl.z=.5;_tl.normalize()}_q.setFromUnitVectors(_zA,_tl);SQ.ball.quaternion.slerp(_q,1-Math.exp(-dt*4));
+  const dz=camera.position.z-eyeW.z,shine=SQ.lid*(.35+lit*1.6)*(SQ.phase==='omen'?Math.min(20,Math.exp(.0009*dz*dz))*.5:SQ.phase==='hide'?2.2+3*HU.al:1);
   if(shine>.01){if(SQ.phase==='omen')gp(eyeW.x,eyeW.y,eyeW.z+.9,1.3*SQ.pupil+.3,.55*shine,.5*shine,.28*shine);gp(eyeW.x-.25,eyeW.y+.3,eyeW.z+1.1,.25,.8*shine,.8*shine,.7*shine)}
   if(SQ.phase==='engage'&&lit>.2)sighted('squid');
   // tentacles
   for(const tn of SQ.tens){tn.tt+=dt;
-    if(tn.st==='aim'){if(SQ.phase!=='engage'){tn.st='rest';tn.ring.visible=false;continue}const ap=tn.tt/tn.dur;
+    if(tn.st==='aim'){if(SQ.phase!=='engage'&&SQ.phase!=='hide'&&SQ.phase!=='run'){tn.st='rest';tn.ring.visible=false;continue}const ap=tn.tt/tn.dur;
       if(ap<.7){if(tn.dec)tn.tgt.copy(tn.dec.pos);else{tn.tgt.copy(F.pos).addScaledVector(F.vel,.3);if(F.dark>.5)tn.tgt.add(tn.miss);tn.tgt.z=F.pos.z}}else if(!tn.lock){tn.lock=true;sfx.lock()}
       const r=tn.ring;r.visible=true;r.position.copy(tn.tgt);r.scale.setScalar(lerp(3.4,1.05,sstep(0,.7,ap)));r.material.opacity=.3+.6*ap;
       if(tn.lock){const f=.5+.5*Math.sin(t*45);r.material.color.setRGB(1,.35+.5*f,.37+.4*f)}else r.material.color.setRGB(1,.35,.37);
@@ -1465,7 +1478,7 @@ function updateSquid(dt,t){
     else if(tn.st==='ret'){tn.s=Math.max(0,tn.s-dt/.7);if(tn.s<=0)tn.st='rest'}
     else if(tn.st==='grab'){tn.s=1;tn.tgt.copy(F.pos)}
     if(tn.st!=='aim')tn.ring.visible=false}
-  SQ.threat=SQ.held?1:SQ.phase==='engage'?(SQ.tens.some(x=>x.st==='aim'||x.st==='strike')?.85:.3):0;
+  SQ.threat=SQ.held?1:SQ.phase==='engage'?(SQ.tens.some(x=>x.st==='aim'||x.st==='strike')?.85:.3):SQ.phase==='hide'?.15+.75*HU.al:SQ.phase==='run'?1-sstep(9,20,HU.gap):0;
   squidPose(dt,t);
   SQ.beak.getWorldPosition(beakW);
   if(SQ.held){SQ.grabG+=dt/3.6;SQ.str=Math.max(0,SQ.str-dt*.17);$('strugBar').style.transform=`scaleX(${SQ.str})`;
@@ -1473,6 +1486,28 @@ function updateSquid(dt,t){
     if(SQ.str>=1)squidFree();else if(SQ.grabG>=1)squidDevour()}
   if(SQ.eaten&&SQ.phase==='devour')F.pos.copy(beakW);
 }
+
+/* ---------------- the hunt, between Purple and home: hide from its eye, then outrun it ---------------- */
+const HU={n:0,al:0,h:0,gap:0,late:0};
+function huntStart(ph){HU.n++;HU.al=HU.h=HU.late=0;sqInit(ph,F.vel.x<0?-1:1);for(const v of vipers){v.state='flee';v.t=0}
+  for(const j of [...jellies])if(!j.hold&&j.g.position.distanceTo(F.pos)>11)killJelly(j);touchDark=false;
+  if(ph==='hide')SQ.p.set(F.pos.x+SQ.side*34,F.pos.y+1,-15);
+  else{SQ.rot=1;HU.gap=20;SQ.p.set(F.pos.x,F.pos.y+HU.gap,-7);SQ.vis=.6;G.energy=Math.max(G.energy,45);cam.shake=RM?0:.5;sfx.growl()}
+  sfx.squid();tensionOn();musicDrop(true)}
+function huntAim(dur){const tn=SQ.tens[SQ.alt=(SQ.alt+1)%2];tn.st='aim';tn.tt=0;tn.lock=false;tn.dec=null;tn.dur=dur;tn.miss.set(rnd(-1,1),rnd(-1,1),0).normalize().multiplyScalar(rnd(3,4));SQ.chrom=1;sfx.click()}
+const huntBusy=()=>SQ.held||SQ.tens.some(x=>x.st!=='rest');
+function huntHide(T,dt){if(SQ.held){HU.h=9;return}
+  // the eye, not the body, settles over you
+  const ex=eyeW.x-SQ.p.x,k=sstep(0,2.4,T);SQ.p.x=damp(SQ.p.x,F.pos.x-(T>.1?clamp(ex,-9,9):0)+SQ.side*(lerp(26,1.5,k)+Math.sin(T*.9)*1.6*k),2.2,dt);SQ.p.y=damp(SQ.p.y,F.pos.y+2.2,2,dt);SQ.p.z=damp(SQ.p.z,-9,1,dt);
+  if(F.dead||G.state!=='play')return;
+  if(T>2.3&&HU.h<9){const lit=F.bright>.3;if(lit)HU.al=Math.min(1,HU.al+dt/1.1);else{HU.al=Math.max(0,HU.al-dt);HU.h+=dt}
+    if(HU.al>=1&&!huntBusy()){HU.al=.35;sfx.growl();huntAim(.9)}}
+  if((HU.h>3||T>16)&&!huntBusy()){if(HU.h<9)pop('It lost you',bodyW,false,true);friends[2].wait=.8;squidLeave()}}
+function huntRun(T,dt){if(SQ.held){HU.gap=20;return}
+  HU.gap=clamp(HU.gap+(-F.vel.y-8.2)*dt,7,21);SQ.p.x=damp(SQ.p.x,F.pos.x,1.6,dt);SQ.p.y=damp(SQ.p.y,F.pos.y+HU.gap,6,dt);SQ.p.z=damp(SQ.p.z,-4,.8,dt);
+  if(F.dead||G.state!=='play')return;if(!RM)cam.shake=Math.max(cam.shake,.12*(1-sstep(9,18,HU.gap)));
+  if(HU.gap<11&&!huntBusy()&&T>HU.late){HU.late=T+1.6;huntAim(.7)}
+  if(F.pos.y-FLOOR_Y<30)squidLeave()}
 
 /* ---------------- home: the squid takes the whale skeleton, scatters everyone, and is waiting there at the end ---------------- */
 const yOf=d=>-(d-400)/M_PER,LOST_Y=[yOf(1700),yOf(4000)],NAMES=['Gold','Purple','Pink'];
@@ -1531,7 +1566,7 @@ function tethers(t){for(const j of ENC.j){const q=ENC.teth[j.hold.k],a=j.g.posit
   for(let i=0;i<n;i++){const u=i/(n-1),w=Math.sin(u*Math.PI),r=j.hold.a+t*.3;let x=lerp(a.x,b.x,Math.min(1,u*1.45)),y=lerp(a.y,b.y,Math.min(1,u*1.45)),z=lerp(a.z,b.z,Math.min(1,u*1.45));if(u>.62){const g=(u-.62)/.38*TAU*.9+j.hold.a;x+=Math.cos(g)*.85*sstep(.62,.75,u);y+=Math.sin(g*1.0)*.75*sstep(.62,.75,u);z+=.9*Math.sin(g*.5)}
     q.pts[i].set(x+Math.sin(t*2+u*6+j.hold.k)*.22*w,y+Math.cos(t*1.7+u*5+j.hold.k)*.22*w,z)}q.t.update(q.pts)}}
 /* one line of help, only when it is needed */
-function objective(d){const f=lostNow(),r={tx:'',a:'',hot:''};if(ST.ph!=='chase'||SQ.on)return r;
+function objective(d){const f=lostNow(),r={tx:'',a:'',hot:''};if(ST.ph!=='chase')return r;if(SQ.on){if(!SQ.held&&SQ.phase==='hide'){r.hot='dark';r.tx=F.dark>.5?'Stay dark':'Go dark! It’s close'}else if(!SQ.held&&SQ.phase==='run'){r.hot='dash';r.tx='Dash! It’s behind you'}return r}
   if(!f){r.tx=F.pos.y-FLOOR_Y>34?`Pink is at home, ${fmt(Math.max(0,FLOOR_D-d))} m below`:'Pink is close';r.a=F.pos.y-FLOOR_Y>34?'↓':'';return r}
   const y=LOST_Y[f.i],n=NAMES[f.i];if(!f.set){r.tx=`${n} is ${fmt(Math.max(0,depthOf(y)-d))} m below`;r.a='↓';return r}
   const dx=f.at.x-F.pos.x,dy=y-F.pos.y,far=Math.hypot(dx,dy);
@@ -1564,7 +1599,7 @@ const friends=FR_COL.map((c,i)=>{
 const savedN=()=>friends.filter(f=>f.m==='with'||f.m==='free').length;
 function say(text,d=3.2){$('say').textContent=text;$('say').classList.add('on');ST.sayT=d}
 function storyFlare(){let k=0;for(const f of friends)if(f.m==='with'||f.m==='in'&&SQ.on)f.wait=.35+.28*k++;if(ST.ph==='together'&&ST.hello<0)ST.hello=0}
-function storyStart(ck,tale){tale=tale||!save.story;ST.t=0;ST.sayT=0;$('say').classList.remove('on');encClear();SQ.rot=0;document.body.classList.remove('cine','cut','rise');CUT.held=false;CUT.home=false;
+function storyStart(ck,tale){tale=tale||!save.story;ST.t=0;ST.sayT=0;$('say').classList.remove('on');encClear();SQ.rot=0;HU.n=0;document.body.classList.remove('cine','cut','rise');CUT.held=false;CUT.home=false;
   if(!ck)ST.cp=0;ST.full=!ck;ST.glimpse=ST.cp>1?1:0;
   if(tale&&!ck){G.coach=-1;show('coach',false);cutStart();return}
   ST.ph='chase';for(const f of friends){f.m=f.i===2?'in':f.i<ST.cp?'with':'lost';f.tn=null;f.init=false}
@@ -1584,6 +1619,7 @@ function updateStory(dt){
   if(ST.ph==='take')cutUpdate(dt);
   else if(ST.ph==='chase'){const d=depthOf(F.pos.y);
     encounter(dt);if(!SQ.on&&ST.glimpse===0&&ST.cp===1&&d>2700&&d<3400){ST.glimpse=1;sqInit('glimpse',Math.random()<.5?-1:1);SQ.p.set(F.pos.x+SQ.side*36,F.pos.y-6,-23);SQ.ax=F.pos.x;sfx.growl();friends[2].wait=2.2}
+    if(ST.cp===2&&!SQ.on){if(HU.n===0&&d>4300)huntStart('hide');else if(HU.n===1&&d>5300&&F.pos.y-FLOOR_Y>40)huntStart('run')}
     if(WK.placed&&F.pos.y-FLOOR_Y<22&&!SQ.on)squidStart()}
   else if(ST.ph==='fight'&&!G.won){
     if(WK.n===3){G.won=true;G.energy=100;WK.winT=0;for(const v of vipers){v.state='flee';v.t=0}danger=0;document.body.classList.add('won');sfx.finale();for(const f of friends)f.wait=.6+f.i*.4}
@@ -1650,7 +1686,7 @@ let hudT=0,hudHp=3,lastScore=0;const trk=d=>clamp((d-400)/6100,0,1)*100+'%';
 function hud(dt){hudT-=dt;if(hudT>0||(G.state!=='play'&&G.state!=='over'))return;hudT=.1;const d=depthOf(F.pos.y);
   {let a='',tx='',hot=false;const hunted=!save.dark&&d>900&&vipers.some(v=>v.state==='hunt');if(hunted&&F.dark>.5){save.dark=1;persist()}
    const ob=objective(d);if(ob.hot&&G.coach>=0)coachDone();if(hunted&&!ob.hot){tx='Go dark to hide';hot=true}else if(!ob.hot&&ST.ph==='chase'&&G.energy<30){tx='Low light. Eat the glowing prey';hot=true}else{tx=ob.tx;a=ob.a;hot=!!ob.hot}
-   if($('objT').textContent!==tx)$('objT').textContent=tx;$('objA').textContent=a;$('obj').classList.toggle('hot',hot);$('act-dash').classList.toggle('call',ob.hot==='dash');$('act-dark').classList.toggle('call',hunted||ob.hot==='dark')}
+   if($('objT').textContent!==tx)$('objT').textContent=tx;$('objA').textContent=a;$('obj').classList.toggle('hot',hot);$('act-dash').classList.toggle('call',ob.hot==='dash');$('act-flare').classList.toggle('call',SQ.held||G.coach===1||SQ.on&&SQ.phase==='engage'&&F.cool<=0&&$('eyeM').classList.contains('near'));$('act-dark').classList.toggle('call',hunted||ob.hot==='dark')}
   const pips=[...$('hp').children];if(G.hp!==hudHp){const lo=Math.min(G.hp,hudHp),hi=Math.max(G.hp,hudHp),c=G.hp<hudHp?'lost':'gain';for(let i=Math.max(0,lo);i<hi&&i<3;i++){const b=pips[i];b.classList.remove('lost','gain');void b.offsetWidth;b.classList.add(c)}hudHp=G.hp;$('hp').setAttribute('aria-label',`Health ${Math.max(0,G.hp)} of 3`)}
   pips.forEach((b,i)=>b.classList.toggle('off',i>=G.hp));
   {const k=friends.map(f=>f.m==='with'||f.m==='free'),n=k.filter(Boolean).length;[...$('fr').children].forEach((b,i)=>b.classList.toggle('on',k[i]));$('fr').setAttribute('aria-label',`Friends with you: ${n} of 3`);[...$('trFr').children].forEach((b,i)=>{const m=friends[i].m;b.classList.toggle('on',m==='lost'||m==='in'&&ST.ph!=='take');b.style.top=trk(i<2?depthOf(LOST_Y[i]):FLOOR_D)})}
@@ -1667,9 +1703,9 @@ function frame(now){
   if(G.state!=='pause'){if(tsHold>0)tsHold-=rdt;else TS=damp(TS,SQ.slow,5,rdt);const dt=rdt*TS;time+=dt;const t=time;
     if(F.dead)F.dead+=dt*.5;
     updateFish(dt,t);updateLight(dt);gpOff=FACE.k>.4;updatePlankton(dt,t);updatePrey(dt,t);updateJellies(dt,t);updateVipers(dt,t);gpOff=false;updateStory(dt);updateSquid(dt,t);updateFriends(dt,t);updateInk(dt);updateWorld(dt,t);updateEnv(t);updateGame(dt);
-    const zt=ST.ph==='take'?CUT.z:G.won?(G.state==='over'?6:13):SQ.held?-6:SQ.eaten?-3:!SQ.on?encK*(camera.aspect<1?9:7):SQ.phase==='omen'?2.5:SQ.phase==='glimpse'?3:SQ.phase==='retreat'?4:camera.aspect<1?13:7;cam.zoom=damp(cam.zoom,zt,SQ.held||CUT.lift&&ST.ph==='take'?2.5:1.1,dt);
+    const zt=ST.ph==='take'?CUT.z:G.won?(G.state==='over'?6:13):SQ.held?-6:SQ.eaten?-3:!SQ.on?encK*(camera.aspect<1?9:7):SQ.phase==='omen'?2.5:SQ.phase==='glimpse'?3:SQ.phase==='hide'?(camera.aspect<1?6:3):SQ.phase==='run'?(camera.aspect<1?10:9):SQ.phase==='retreat'?4:camera.aspect<1?13:7;cam.zoom=damp(cam.zoom,zt,SQ.held||CUT.lift&&ST.ph==='take'?2.5:1.1,dt);
     encCam(dt);cam.fx=damp(cam.fx,SQ.on&&SQ.phase==='engage'?(SQ.p.x-F.pos.x)*(camera.aspect<1?.24:.3):0,1.2,dt);
-    if(G.won){const o=G.state==='over',wd=camera.aspect>1.05,hh=halfExt();cam.x=damp(cam.x,WX-(o&&wd?hh[0]*.5:0),1.3,dt);cam.y=damp(cam.y,FLOOR_Y+5+(o&&!wd?3.5-hh[1]*.5:0),1.3,dt)}else if(ST.ph==='take'&&G.state==='play')cutCam(dt);else{cam.x=damp(cam.x,lerp(F.pos.x+F.vel.x*.35+cam.fx,(F.pos.x+encP.x)/2,encK*.9),1.8,dt);cam.y=damp(cam.y,lerp(F.pos.y+F.vel.y*.25,(F.pos.y+encP.y)/2-1,encK*.9),1.8,dt)}cam.shake*=Math.exp(-rdt*6);
+    if(G.won){const o=G.state==='over',wd=camera.aspect>1.05,hh=halfExt();cam.x=damp(cam.x,WX-(o&&wd?hh[0]*.5:0),1.3,dt);cam.y=damp(cam.y,FLOOR_Y+5+(o&&!wd?3.5-hh[1]*.5:0),1.3,dt)}else if(ST.ph==='take'&&G.state==='play')cutCam(dt);else{cam.x=damp(cam.x,lerp(F.pos.x+F.vel.x*.35+cam.fx,(F.pos.x+encP.x)/2,encK*.9),1.8,dt);cam.y=damp(cam.y,lerp(F.pos.y+F.vel.y*.25+(SQ.phase==='run'&&!SQ.held&&camera.aspect>1?3.4+F.vel.y*.3:0),(F.pos.y+encP.y)/2-1,encK*.9),SQ.phase==='run'?3:1.8,dt)}cam.shake*=Math.exp(-rdt*6);
     const sx=cam.shake?rnd(-1,1)*cam.shake:0,sy=cam.shake?rnd(-1,1)*cam.shake:0;
     const cz=SQ.held||SQ.eaten?F.pos.z*.85:0;
     camera.position.set(cam.x+sx+Math.sin(t*.2)*.3,cam.y+.8+sy+Math.cos(t*.17)*.2,camDist+cam.zoom+cz);camera.lookAt(cam.x+sx*.5,cam.y+sy*.5,cz);
@@ -1693,7 +1729,7 @@ function frame(now){
 resize();addEventListener('resize',resize);
 for(let i=0;i<5;i++)spawnPrey(true);for(let i=0;i<4;i++)spawnJelly(true);
 $('bestT').textContent=bestText();storyUI();if(save.story)for(const f of friends)f.m='in';renderKeys();syncRM();
-if(/[?&]test\b/.test(location.search))window.__T={CUT,ENC,LOST_Y,cutEnd,encounter,FACE,snowMat,ST,friends,startDive,WK,NODES,whale,placeWhale,endDive,get WX(){return WX},G,F,SQ,A,scene,camera,save,cam,vipers,prey,jellies,makeViper,makeJelly,spawnPrey,spawnViper,rigU,lureLight,renderer,bloom,squidStart,setMode,get dofK(){return dofK}};
+if(/[?&]test\b/.test(location.search))window.__T={HU,CUT,ENC,LOST_Y,cutEnd,encounter,FACE,snowMat,ST,friends,startDive,WK,NODES,whale,placeWhale,endDive,get WX(){return WX},G,F,SQ,A,scene,camera,save,cam,vipers,prey,jellies,makeViper,makeJelly,spawnPrey,spawnViper,rigU,lureLight,renderer,bloom,squidStart,setMode,get dofK(){return dofK}};
 updateFloor(0,true);renderer.setRenderTarget(rt);await Promise.race([renderer.compileAsync(scene,camera),new Promise(r=>setTimeout(r,5000))]).catch(()=>{});renderer.setRenderTarget(null);
 await ld(1);
 if(RM)faceEnd();last=performance.now();frame(last); // the live fish takes the same pose behind the picture, then the picture fades

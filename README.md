@@ -1,6 +1,6 @@
-# Anglerfish
+# A Light Below
 
-A 3D deep-sea game that runs in the browser. A giant squid takes your whale-skeleton home and scatters your three friends. Free each one on the way down, then win your home back.
+A 3D deep-sea game that runs in the browser. You are an anglerfish. A giant squid takes your whale-skeleton home and scatters your three friends. Free each one on the way down, hide from the squid, outrun it, then win your home back.
 
 **[Play it](https://naomiboruchowicz.github.io/anglerfish/)**
 

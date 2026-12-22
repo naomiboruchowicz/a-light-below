@@ -35,3 +35,6 @@ rep("color:0x7f9aa0,roughness:.12,metalness:.8,clearcoat:1})","color:0x7f9aa0,em
 rep("capt?34+10*Math.sin(t*2.1)","capt?(34+10*Math.sin(t*2.1))*(camera.aspect<1?3.2:1.7)")
 # big lines clear the thumb controls on phones and the buttons on small desktop windows
 rep("#say.on{opacity:1;transform:translate(-50%,0)}","#say.on{opacity:1;transform:translate(-50%,0)}body[data-input=touch]:has(#hud:not(.hide)) #say{bottom:auto;top:27vh}@media (orientation:portrait){body[data-input=touch]:has(#hud:not(.hide)) #say{left:calc(50% - 56px);width:calc(100vw - 140px);font-size:32px}}body[data-input=mouse]:has(#hud:not(.hide)) #say{bottom:max(19vh,150px)}")
+
+exec(rd('tools/hunt.py'))
+exec(rd('tools/name.py'))
