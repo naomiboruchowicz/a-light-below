@@ -107,3 +107,5 @@ rep("(1.-smoothstep(10.,15.,uW))","(1.-smoothstep(6.,8.3,uW))")
 rep("SQ.p.x=damp(SQ.p.x,F.pos.x+SQ.face*(camera.aspect<1?7.5:14),.8,dt)","SQ.p.x=damp(SQ.p.x,clamp(F.pos.x+SQ.face*(camera.aspect<1?7.5:14),WX-19,WX+19),.8,dt)")
 rep("toast(ZONES[z][1],fmt(ZONES[z][0])+' m','')","0")
 rep("Math.max(SQ.vis,FACE.k));","Math.max(SQ.vis,FACE.k,CUT.home?1:0));")
+
+exec(rd('tools/polish.py'))
