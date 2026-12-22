@@ -1,0 +1,28 @@
+/* ---------- touch ---------- */
+#stick{position:absolute;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:radial-gradient(circle,rgba(3,16,20,.35) 60%,rgba(3,16,20,.6));box-shadow:inset 0 0 0 2px rgba(159,255,224,.4),0 0 24px rgba(0,0,0,.35);opacity:.6;transition:opacity .2s}
+#stick::before{content:'';position:absolute;inset:9px;border-radius:50%;background:conic-gradient(from -8deg,var(--lure) 16deg,transparent 0 90deg,var(--lure) 0 106deg,transparent 0 180deg,var(--lure) 0 196deg,transparent 0 270deg,var(--lure) 0 286deg,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));opacity:.7}
+#stick.on{opacity:1;transition:none}
+#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#d8fff4,#6fd8b8 45%,#1c5a4d);box-shadow:0 6px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+body[data-input=touch] #acts{left:auto;right:var(--edgeR);bottom:calc(var(--bot) + 4px);transform:none;width:196px;height:196px;display:block}
+body[data-input=touch] .act{position:absolute}
+body[data-input=touch] .act .cap kbd{display:none}
+body[data-input=touch] #act-flare{right:0;bottom:0}body[data-input=touch] .act.big .disc{--d:96px}
+body[data-input=touch] #act-dark{right:120px;bottom:0}body[data-input=touch] #act-dash{right:16px;bottom:128px}
+body[data-input=touch] .vit{bottom:auto;top:calc(var(--top) + 76px);gap:var(--s2)}
+body[data-input=touch] .hp b{width:14px;height:23px}
+body[data-input=touch] #toast{bottom:calc(var(--bot) + 224px)}
+body[data-input=touch] #boss{top:calc(var(--top) + 156px)}
+body[data-input=touch] #track{top:20vh;height:36vh}
+body[data-input=touch] #coach{top:calc(var(--top) + 168px)}
+@media(max-width:900px){#coach{top:calc(var(--top) + 76px)}}
+@media(max-width:700px){#boss{top:calc(var(--top) + 76px)}.badge{gap:var(--s4)}.cbar{width:56px}.cmb .num{font-size:20px}.ebar{width:130px}#acts{gap:var(--s3)}}
+@media(max-height:520px){body[data-input=touch] #coach{top:var(--top)}body[data-input=touch] #boss{top:var(--top)}body[data-input=touch] #track{top:30vh;height:26vh}#trNext{display:none}}
+
+/* title: words on the left, the animal on the right */
+.how{display:flex;flex-wrap:wrap;gap:var(--s3) 20px;list-style:none;margin:0 0 var(--s5);padding:0}
+.how li{display:flex;align-items:center;gap:var(--s2);font-size:var(--t2);font-weight:700}
+.how svg{width:22px;height:22px;color:var(--lure);flex:none}
+#sTitle .panel{width:min(640px,100%)}
+body.playing #c{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' fill='none'%3E%3Ccircle cx='18' cy='18' r='11' stroke='%2301060a' stroke-opacity='.6' stroke-width='4'/%3E%3Ccircle cx='18' cy='18' r='11' stroke='%239fffe0' stroke-width='1.8'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%239fffe0'/%3E%3C/svg%3E") 18 18,crosshair}
+@media(max-height:520px){body[data-input=touch] #act-dash{right:204px;bottom:0}}
+@media(max-width:600px){.how{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s6)}}
